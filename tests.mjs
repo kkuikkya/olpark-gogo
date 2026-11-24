@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {calculate,parkFee,hubFee,hubs,scenarios} from './dist/engine.js';
+const base={axis:0,venue:0,stay:180,people:2,discount:0,arrival:1020,vot:250};
+test('무료 회차 경계',()=>{assert.equal(parkFee(600,10),0);assert.equal(parkFee(600,11),1200)});
+test('우천 공연: 수식 기준 62분, 천호 후보 선택',()=>{const r=calculate(base,scenarios.peak);assert.equal(r.direct.exit,62);assert.equal(r.direct.entry,11);assert.equal(r.direct.time,117);assert.equal(r.pnr.savedTime,73);assert.equal(r.pnr.cost,14120);assert.equal(r.pnr.savedCost,1480);assert.equal(r.verdict,'PNR_DOMINANT')});
+test('가족 방문: 더 저렴한 직행',()=>{const r=calculate({...base,stay:120,people:4},scenarios.family);assert.equal(r.direct.exit,4);assert.equal(r.direct.fee,8400);assert.equal(r.verdict,'DIRECT_COST_SAVER')});
+test('지정 환승 특례와 중복 할인 방지',()=>{assert.equal(hubFee(hubs[2],230,1).fee,560);assert.equal(hubFee(hubs[0],200,1).fee,7200)});
+test('자정 분할 과금 및 정확한 경계',()=>{assert.equal(parkFee(1080,378),21200);assert.equal(parkFee(1080,360),20000);const r=calculate({...base,arrival:1069,stay:300},scenarios.peak);assert.equal(r.direct.midnight,true);assert.equal(r.direct.fee,21200)});
+test('운영시간과 후보 잔여석',()=>{for(const a of [359,1321])assert.equal(calculate({...base,arrival:a},scenarios.family).direct.cutoff,true);assert.equal(calculate({...base,arrival:1320},scenarios.family).direct.cutoff,false);assert.equal(calculate(base,scenarios.peak,hubs.map(h=>({...h,available:0}))).pnr,undefined)});
+test('모든 시나리오·방면·할인 조합은 유효한 결과 반환',()=>{for(const ctx of Object.values(scenarios))for(let axis=0;axis<3;axis++)for(let discount=0;discount<5;discount++)for(let people=1;people<=5;people++){const r=calculate({...base,axis,discount,people},ctx);assert.ok(Number.isFinite(r.pnr.cost)&&r.pnr.cost>=0);assert.ok(r.direct.extra>=0);assert.equal(r.pnr.h.axis,axis)}});
