@@ -8,6 +8,11 @@ Node.js 환경에서 `npm run build` 후 `npm start`를 실행하고 http://127.
 
 ## 구현 기준
 
+- 방문 상황 탭, 수동 출발 방면 선택, 시간 가치 입력 UI를 제거했습니다. 추천 계산의 시간가치 기본계수는 기존 250원/분을 유지합니다.
+- 현재 위치 버튼에서만 브라우저 위치 권한을 요청하며 좌표는 POST 본문으로 서버와 네이버 경로 API에 전달합니다. 애플리케이션에서 위치를 영구 저장하거나 로그에 남기지 않습니다.
+- 지도는 NAVER_MAP_CLIENT_ID(지도 SDK 인증용 ID), 자동차 경로 조회은 NAVER_MAP_CLIENT_SECRET(서버 비밀 키)를 사용합니다. 키가 없으면 준비 중 안내를 표시하며 임의 출발지로 추천하지 않습니다.
+- 현재 위치에서 공원 남2문주차장과 환승주차장 4개의 왕복 자동차 경로를 비교합니다. NAVER_ROUTE_DESTINATIONS_JSON에 공개 지도/공공데이터로 확인한 좌표(id, lat, lng, verified)를 등록한 목적지만 사용합니다. 좌표는 주차장 대표 위치이며 입구 정밀 좌표는 아닙니다. 네이버 Maps Geocoding은 장소명 검색 API가 아니므로 장소명을 주소인 것처럼 전달하지 않습니다. 왕복 모두 현재 교통 기준이며 미래 귀가 교통 예측은 아닙니다. 지하철·도보 구간은 기존 명세서 고정 시간입니다.
+
 - load.md의 수식을 사용합니다. 예시 테스트와 수식이 충돌하는 경우 사용자 요청에 따라 수식을 우선합니다. 우천 공연 출차 대기는 62분이며, 입차 11분, 직행 왕복 117분, 천호 환승 대비 73분 단축입니다.
 - 현재 데이터 모드에서 서울·기상청 API를 병렬 조회하며 정상 결과는 최대 5분, 부분 실패 결과는 1분간 캐시합니다. 요청별 시간 제한은 8초입니다. 오류에는 키나 요청 URL을 포함하지 않습니다.
 - 공원 내부 주차·행사 정보는 예시값입니다. 서울 후보는 이름이 유일하게 일치하고 30분 이내 관측값이 있는 경우에만 실시간 잔여석을 사용합니다. 강동구청·성내 권역은 특정 코드가 없으므로 자동 연결하지 않습니다.
@@ -21,3 +26,10 @@ Node.js 환경에서 `npm run build` 후 `npm start`를 실행하고 http://127.
 한국체육산업개발 CI의 Blue #0A2A70, Sky Blue #1B99C4, Orange #FF7F00에 공원 녹색을 보조색으로 사용했습니다. 공식 로고를 사용하지 않은 독립 시연 서비스입니다.
 
 색상 참고: https://www.ksponco.or.kr/olympicpark/menu.es?mid=a10604020000
+
+## 목적지 좌표 출처
+- 남2문주차장: https://www.openstreetmap.org/way/76425891 (영역 꼭짓점 평균, © OpenStreetMap contributors / ODbL)
+- 천호: https://parking.loveash.kr/parking/30307
+- 복정: https://parking.loveash.kr/parking/33185
+- 잠실: https://parking.govpped.com/parking/123-2-000001
+- 신천유수지: https://parking.govpped.com/parking/123-2-000003
