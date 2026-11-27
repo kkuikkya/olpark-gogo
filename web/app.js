@@ -28,7 +28,11 @@ function updateRouteView(){
  const summary=(mode==='direct'?'공원으로 바로 가기':'주차하고 갈아타기')+' · '+destination.name;
  const distance=Number.isFinite(destination.outbound.distance)?' · '+(destination.outbound.distance/1000).toFixed(1)+'km':'';
  $('route-title').textContent=mode==='direct'?'공원 직행 경로':'환승주차장으로 가는 경로';
- $('route-caption').textContent=summary+' / 지도: 가는 편 자동차 '+destination.outbound.minutes+'분'+distance+' / '+(mode==='pnr'?routeView.hub.line+' · '+routeView.hub.station+' 하차 · 지하철·도보는 예상시간 안내이며 지도 선에는 포함하지 않습니다.':'올림픽공원 남2문주차장 도착')+' / 경로 조회 '+new Date(routeData.updatedAt).toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul'})+' (KST)';
+ const description=document.createElement('span');description.className='route-description';
+ description.textContent=summary+' / 지도: 가는 편 자동차 '+destination.outbound.minutes+'분'+distance+' / '+(mode==='pnr'?routeView.hub.line+' · '+routeView.hub.station+' 하차 · 지하철·도보는 예상시간 안내이며 지도 선에는 포함하지 않습니다.':'올림픽공원 남2문주차장 도착');
+ const timestamp=document.createElement('span');timestamp.className='route-timestamp';
+ timestamp.textContent='경로 조회 '+new Date(routeData.updatedAt).toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul'})+' (KST)';
+ $('route-caption').replaceChildren(description,timestamp);
 }
 function selectRoute(mode,scroll=false){if(!routeView)return;selectedMode=mode;updateRouteView();if(scroll){$('route-title').focus({preventScroll:true});$('route-title').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}}
 for(const mode of ['direct','pnr']){
