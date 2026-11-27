@@ -5,4 +5,26 @@
 .map-panel{background:#fff;border:1px solid #dfe5ed;border-radius:14px;padding:22px;margin-bottom:24px}.map-panel .section-heading{margin-bottom:15px}#route-map{height:340px;background:#edf3f7;border-radius:10px;display:grid;place-items:center;overflow:hidden}#route-map>p{color:#6c7b8d;text-align:center;font-size:14px;padding:20px}#route-caption{font-size:13px;line-height:1.8;color:#63758a;margin:12px 0 0}.location-control{margin-top:18px;grid-column:1/-1}.location-control strong{font-size:14px}.location-control p{font-size:13px;line-height:1.7;color:#52677d}.location-control button{width:100%;background:#0a2a70;border:0;border-radius:8px;color:white;padding:12px;font-size:14px;font-weight:600}.location-control button:disabled{opacity:.6}.location-control small{font-size:12px;color:#728092;line-height:1.6;display:block}.location-control #position-label{font-weight:600;color:#0a2a70}.controls .range-label{grid-row:auto}@media(max-width:760px){#route-map{height:280px}.map-panel{padding:17px}.map-panel .section-heading{align-items:flex-start;flex-direction:column}.controls label.range-label{grid-column:auto;grid-row:auto}}
 .receipt:empty{display:none}
 
+/* Give the map its own breathing room without crowding the comparison below. */
+.map-panel{padding:36px 40px;margin:32px 0 40px;border-radius:20px}
+.map-panel .section-heading{margin-bottom:24px;gap:16px;flex-wrap:wrap}
+.map-panel #route-map{height:clamp(300px,38vh,400px);border-radius:14px;border:1px solid #e3e9f0}
+.map-panel #route-caption{margin:20px 0 0;max-width:78ch;font-size:14px;line-height:1.9;word-break:keep-all;overflow-wrap:anywhere}
+.map-panel .route-switch{width:fit-content;max-width:100%;gap:12px;margin-bottom:24px}
+.map-panel .route-switch button{flex:0 1 auto;min-height:48px;padding:12px 24px;border-radius:10px}
+@media(max-width:760px){
+  .map-panel{padding:24px;margin:24px 0 32px;border-radius:16px}
+  .map-panel .section-heading{margin-bottom:20px;gap:8px}
+  .map-panel .route-switch{width:100%;gap:10px;margin-bottom:20px}
+  .map-panel .route-switch button{flex:1;padding:12px 10px;font-size:14px;word-break:keep-all}
+  .map-panel #route-map{height:280px;border-radius:12px}
+  .map-panel #route-caption{margin-top:16px;line-height:1.85}
+}
+@media(max-width:400px){
+  .map-panel{padding:20px 16px}
+  .map-panel .route-switch{gap:8px}
+  .map-panel .route-switch button{padding:10px 8px}
+  .map-panel #route-map{height:260px}
+}
+
 .route-switch{display:flex;gap:10px;margin-bottom:14px}.route-switch button{flex:1;border:1px solid #cbd5e2;background:#f5f7fa;color:#34465d;border-radius:8px;padding:12px 16px;font-size:15px;font-weight:600}.route-switch button[aria-pressed=true]{background:#0a2a70;border-color:#0a2a70;color:white}.route-switch #route-pnr[aria-pressed=true]{background:#217658;border-color:#217658}.route-switch button:disabled{opacity:.5;cursor:default}.receipt:not(:empty){cursor:pointer}.receipt.route-selected{box-shadow:0 0 0 3px #0a2a70}.receipt#pnr.route-selected{box-shadow:0 0 0 3px #217658}.receipt-route{border:0;background:transparent;color:inherit;text-align:left;padding:0;font-weight:700;font-size:inherit}.receipt-route span{display:block;font-size:13px;font-weight:500;margin-top:6px;color:#53687f}.receipt-route[aria-pressed=true] span{color:#0a2a70;font-weight:700}#route-title{scroll-margin-top:24px}@media(max-width:450px){.route-switch{gap:7px}.route-switch button{padding:11px 6px;font-size:14px}}
