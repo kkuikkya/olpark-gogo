@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {calculate,parkFee,hubFee,hubs,scenarios} from './dist/engine.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {calculate,parkFee,hubFee,hubs,scenarios} from './web/engine.js';
 const base={axis:0,venue:0,stay:180,people:2,discount:0,arrival:1020,vot:250};
 test('무료 회차 경계',()=>{assert.equal(parkFee(600,10),0);assert.equal(parkFee(600,11),1200)});
 test('우천 공연: 수식 기준 62분, 천호 후보 선택',()=>{const r=calculate(base,scenarios.peak);assert.equal(r.direct.exit,62);assert.equal(r.direct.entry,11);assert.equal(r.direct.time,117);assert.equal(r.pnr.savedTime,73);assert.equal(r.pnr.cost,14120);assert.equal(r.pnr.savedCost,1480);assert.equal(r.verdict,'PNR_DOMINANT')});
