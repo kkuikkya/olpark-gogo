@@ -6,4 +6,4 @@
 @media(max-width:1000px){.history-panel{padding:28px}.history-heading{flex-direction:column;gap:14px}.history-cards{gap:12px}.history-cards article{padding:20px 16px}.history-cards strong{font-size:22px}}
 @media(max-width:600px){.history-panel{padding:24px 20px;border-radius:16px}.history-heading h2{font-size:21px}.history-inputs{grid-template-columns:1fr;gap:20px}.history-cards{grid-template-columns:1fr}.history-cards article{padding:20px}.history-cards strong{font-size:26px;margin:10px 0}.history-advice{padding:18px}.flow-title{align-items:start;flex-direction:column}.history-evidence{align-items:start;flex-direction:column}.history-tag{white-space:normal}}
 
-.history-inputs{grid-template-columns:1fr 1.4fr 1fr}.history-inputs small{font-size:14px}@media(max-width:800px){.history-inputs{grid-template-columns:1fr}}
+.history-inputs{grid-template-columns:1fr 1fr}.history-inputs small{font-size:14px}@media(max-width:800px){.history-inputs{grid-template-columns:1fr}}
