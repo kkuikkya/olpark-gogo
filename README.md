@@ -12,7 +12,7 @@ web/            정적 화면 (Vercel이 그대로 배포)
   location.js   현재 위치·네이버 지도
   home-trip.js / home-trip-model.js   귀가 시간 체크
 api/            Vercel 서버리스 함수
-  context.js    GET  /api/context    공원 주차·서울시 주차장·기상청 실황 (5분/1분 캐시)
+  context.js    GET  /api/context    공원 주차·서울시 주차장 현황 (5분/1분 캐시)
   routes.js     POST /api/routes     현재 위치 → 공원/환승주차장 왕복 자동차 경로
   map-config.js GET  /api/map-config 지도 Client ID와 경로 조회 가능 여부
 lib/            서버 로직 (외부 API 호출·정규화)
@@ -35,7 +35,6 @@ npm test
 |---|---|
 | `KSPO_PARKING_API_KEY` | 올림픽공원 주차대수 (한국체육산업개발) |
 | `SEOUL_OPEN_DATA_API_KEY` | 서울시 공영주차장 실시간 잔여석·요금 |
-| `KMA_SERVICE_KEY` | 기상청 초단기실황 |
 | `NAVER_MAP_CLIENT_ID` | 네이버 지도 SDK (브라우저에 공개됨) |
 | `NAVER_MAP_CLIENT_SECRET` | 네이버 Directions 5 (서버 전용) |
 | `NAVER_ROUTE_DESTINATIONS_JSON` | 경로 목적지 좌표 |

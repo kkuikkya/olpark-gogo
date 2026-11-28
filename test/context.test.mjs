@@ -1,39 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  parsePark,
-  parseWeather,
-  parseParking,
-  matchHubs,
-  weatherBase,
-  fetchContext,
-} from '../lib/context.js';
+import { parsePark, parseParking, matchHubs, fetchContext } from '../lib/context.js';
 import { hubFee, hubs } from '../web/engine.js';
-test('기상청 관측값 정규화와 누락 거부', () => {
-  const json = {
-    response: {
-      header: { resultCode: '00' },
-      body: {
-        items: {
-          item: [
-            { category: 'PTY', obsrValue: '1', baseDate: '20261127', baseTime: '2200' },
-            { category: 'RN1', obsrValue: '0.5' },
-            { category: 'T1H', obsrValue: '3.2' },
-          ],
-        },
-      },
-    },
-  };
-  assert.equal(parseWeather(json).rain, true);
-  assert.equal(parseWeather(json).temperature, 3.2);
-  assert.throws(() => parseWeather({ response: { header: { resultCode: '30' } } }));
-});
-test('한국시간 날짜 경계', () => {
-  assert.deepEqual(weatherBase(Date.parse('2026-11-27T15:30:00Z')), {
-    base_date: '20261127',
-    base_time: '2300',
-  });
-});
 test('주차장 유일 이름·최신성·음수 잔여석 처리', () => {
   const now = Date.parse('2026-11-27T14:00:00Z');
   const rows = parseParking({
@@ -72,7 +40,6 @@ test('서로 다른 기본·추가 요금 단위', () => {
 test('키 누락 부분실패는 안전한 상태만 반환', async () => {
   const r = await fetchContext({});
   assert.equal(r.parking.error, 'MISSING_KEY');
-  assert.equal(r.weather.error, 'MISSING_KEY');
   assert.equal(r.park.status, 'UNAVAILABLE');
   assert.equal(r.park.error, 'MISSING_KEY');
 });
@@ -123,7 +90,6 @@ test('공원 API 값을 컨텍스트로 전달하고 다른 소스 실패를 격
     assert.equal(r.park.occupancy, 1980);
     assert.equal(r.park.congestion, '만차 수준');
     assert.equal(r.parking.status, 'UNAVAILABLE');
-    assert.equal(r.weather.status, 'UNAVAILABLE');
   } finally {
     globalThis.fetch = original;
   }
