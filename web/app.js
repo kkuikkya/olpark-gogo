@@ -1,9 +1,11 @@
 import {calculate,scenarios,venues,hubs} from './engine.js';
 import {setupLocation,showRoute} from './location.js';
+import {initHistory,updateHistoryContext} from './history.js';
 const $=id=>document.getElementById(id),money=n=>Math.round(n).toLocaleString('ko-KR');let people=2;let live=null,routeData=null,origin=null;let selectedMode=null,routeView=null;
 const row=(a,b,cls='')=>`<div class="${cls}"><dt>${a}</dt><dd>${b}</dd></div>`;
 function reset(){selectedMode=null;people=2;$('venue').value='0';$('arrival').value='17:00';$('stay').value='180';$('discount').value='0';render();}
 function render(){routeView=null;for(const mode of ['direct','pnr']){$('route-'+mode).disabled=true;$('route-'+mode).setAttribute('aria-pressed','false');}const [hh,mm]=($('arrival').value||'17:00').split(':').map(Number),input={axis:null,directDriveMinutes:routeData?.direct.driveMinutes,venue:+$('venue').value,stay:+$('stay').value,people,discount:+$('discount').value,arrival:hh*60+mm,vot:250},ctx={occupancy:live?.park?.status==='LIVE'?live.park.occupancy:0,attendance:0,rain:live?.weather?.status==='LIVE'?live.weather.rain:scenarios.family.rain},activeHubs=hubs.map((h,i)=>{const remote=live?.parking?.hubs?.find(x=>x.index===i);const route=routeData?.hubs.find(r=>r.index===i);return {...h,index:i,route,roundTripDriveMinutes:route?.driveMinutes,...(remote?.status==='LIVE'?{available:remote.available,capacity:remote.capacity,tariff:remote.tariff,live:true}:{live:false})};}).filter(h=>h.route),{direct:d,pnr:p,options,verdict}=calculate(input,ctx,activeHubs),recommended=verdict.startsWith('PNR');$('people-value').textContent=people+'명';$('minus').disabled=people===1;$('plus').disabled=people===5;$('stay-value').textContent=`${Math.floor(input.stay/60)}시간${input.stay%60?' 30분':''}`;$('context-note').innerHTML=live?.park?.status==='LIVE'?`공원 주차 현황 <b>${money(live.park.occupancy)} / 2,200대</b><br>이용률 ${live.park.utilizationPercent}% · ${live.park.congestion}<br>현재 주차량 기준 입차 대기 ${d.entry}분 · 출차 대기 ${d.exit}분 추정<br>공연 관객 수 미연결 · 추가 수요 미반영<br>날씨: ${live?.weather?.status==='LIVE'?'기상청 실황':'미확인 · 맑음 가정'}`: '공원 주차 데이터를 확인하고 있습니다. 조회되지 않으면 혼잡도 기반 추천을 제공하지 않습니다.';
+updateHistoryContext({park:live?.park,arrival:input.arrival,walk:venues[input.venue][1],entryWait:live?.park?.status==='LIVE'?d.entry:null});
 if(live?.park?.status!=='LIVE'){$('verdict').className='verdict';$('verdict').innerHTML='<h2>공원 혼잡도를 확인하고 있습니다.</h2><p>공원 주차 데이터가 있어야 직행·환승을 비교할 수 있습니다. 조회되지 않으면 페이지를 새로고침해 주세요.</p>';$('direct').innerHTML='';$('pnr').innerHTML='';$('candidates').textContent='공원 주차 데이터 확인 후 비교합니다.';$('warning').innerHTML='';return;}
 
 if(!routeData){$('verdict').className='verdict';$('verdict').innerHTML='<h2>어디서 출발하시나요?</h2><p>현재 위치로 경로 찾기를 누르면 직행과 환승주차를 비교해 드립니다.</p>';$('direct').innerHTML='';$('pnr').innerHTML='';$('candidates').textContent='현재 위치 확인 후 추천 후보가 표시됩니다.';$('warning').innerHTML='';return;}
@@ -46,4 +48,4 @@ async function refresh(){
  catch{live=null;}
  render();
 }
-setupLocation((routes,position)=>{routeData=routes;origin=position;selectedMode=null;render();});render();refresh();
+initHistory();setupLocation((routes,position)=>{routeData=routes;origin=position;selectedMode=null;render();});render();refresh();
