@@ -1,11 +1,9 @@
 import {calculate,scenarios,venues,hubs} from './engine.js';
 import {setupLocation,showRoute} from './location.js';
-import {initHistory,updateHistoryContext} from './history.js';
 const $=id=>document.getElementById(id),money=n=>Math.round(n).toLocaleString('ko-KR');let people=2;let live=null,routeData=null,origin=null;let selectedMode=null,routeView=null;
 const row=(a,b,cls='')=>`<div class="${cls}"><dt>${a}</dt><dd>${b}</dd></div>`;
 function reset(){selectedMode=null;people=2;$('venue').value='0';$('arrival').value='17:00';$('stay').value='180';$('discount').value='0';render();}
 function render(){routeView=null;for(const mode of ['direct','pnr']){$('route-'+mode).disabled=true;$('route-'+mode).setAttribute('aria-pressed','false');}const [hh,mm]=($('arrival').value||'17:00').split(':').map(Number),input={axis:null,directDriveMinutes:routeData?.direct.driveMinutes,venue:+$('venue').value,stay:+$('stay').value,people,discount:+$('discount').value,arrival:hh*60+mm,vot:250},ctx={occupancy:live?.park?.status==='LIVE'?(live.park.rawOccupancy??live.park.occupancy):null,attendance:0,rain:live?.weather?.status==='LIVE'?live.weather.rain:scenarios.family.rain},activeHubs=hubs.map((h,i)=>{const remote=live?.parking?.hubs?.find(x=>x.index===i);const route=routeData?.hubs.find(r=>r.index===i);return {...h,index:i,route,roundTripDriveMinutes:route?.driveMinutes,...(remote?.status==='LIVE'?{available:remote.available,capacity:remote.capacity,tariff:remote.tariff,live:true}:{live:false})};}).filter(h=>h.route),{direct:d,pnr:p,options,verdict}=calculate(input,ctx,activeHubs),recommended=verdict.startsWith('PNR');$('people-value').textContent=people+'명';$('minus').disabled=people===1;$('plus').disabled=people===5;$('stay-value').textContent=`${Math.floor(input.stay/60)}시간${input.stay%60?' 30분':''}`;$('context-note').innerHTML=d.estimate.fallback?'주차정보 조회 불가 · 기본 주차대수 1,662대와 관람객 2만 명으로 추정합니다.':`현재 주차대수 <b>${money(d.estimate.now)}대</b> · 관람객 2만 명 고정 기준`;
-updateHistoryContext({park:live?.park,arrival:input.arrival,walk:venues[input.venue][1],entryWait:live?.park?.status==='LIVE'?d.entry:null});
 
 if(!routeData){$('verdict').className='verdict';$('verdict').innerHTML='<h2>어디서 출발하시나요?</h2><p>현재 위치로 경로 찾기를 누르면 직행과 환승주차를 비교해 드립니다.</p>';$('direct').innerHTML='';$('pnr').innerHTML='';$('candidates').textContent='현재 위치 확인 후 추천 후보가 표시됩니다.';$('warning').innerHTML='';return;}
 if(!p){$('verdict').innerHTML='<h2>현재 조건에 맞는 환승 후보가 없습니다.</h2><p>확인된 잔여석 10면 이상인 주차장이 없습니다. 잠시 후 현재 위치로 경로 찾기를 다시 눌러 주세요.</p>';$('direct').innerHTML='';$('pnr').innerHTML='';$('candidates').innerHTML='';$('warning').innerHTML='';return;}
@@ -47,4 +45,4 @@ async function refresh(){
  catch{live=null;}
  render();
 }
-initHistory();setupLocation((routes,position)=>{routeData=routes;origin=position;selectedMode=null;render();});render();refresh();
+setupLocation((routes,position)=>{routeData=routes;origin=position;selectedMode=null;render();});render();refresh();
