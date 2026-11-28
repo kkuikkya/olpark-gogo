@@ -1,3 +1,4 @@
+import {initHomeTrip} from './home-trip.js';
 import {calculate,scenarios,venues,hubs} from './engine.js';
 import {setupLocation,showRoute} from './location.js';
 const $=id=>document.getElementById(id),money=n=>Math.round(n).toLocaleString('ko-KR');let people=2;let live=null,routeData=null,origin=null;let selectedMode=null,routeView=null;
@@ -45,4 +46,4 @@ async function refresh(){
  catch{live=null;}
  render();
 }
-setupLocation((routes,position)=>{routeData=routes;origin=position;selectedMode=null;render();});render();refresh();
+initHomeTrip();setupLocation((routes,position)=>{routeData=routes;origin=position;selectedMode=null;render();});render();refresh();

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests.mjs api.test.mjs routes.test.mjs history.test.mjs",
+    "test": "node --test tests.mjs api.test.mjs routes.test.mjs history.test.mjs home-trip.test.mjs",
     "build": "node build.mjs",
     "start": "node server.mjs"
   }
