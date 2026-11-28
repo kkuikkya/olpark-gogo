@@ -51,9 +51,14 @@ function render() {
   $('minus').disabled = people === 1;
   $('plus').disabled = people === 5;
   $('stay-value').textContent = `${Math.floor(input.stay / 60)}시간${input.stay % 60 ? ' 30분' : ''}`;
-  $('context-note').innerHTML = d.estimate.fallback
-    ? '주차정보 조회 불가 · 기본 주차대수 1,662대와 관람객 2만 명으로 추정합니다.'
-    : `현재 주차대수 <b>${money(d.estimate.now)}대</b> · 관람객 2만 명 고정 기준`;
+  const est = d.estimate;
+  const utilization =
+    live?.park?.status === 'LIVE' ? ` (이용률 ${live.park.utilizationPercent}% · ${live.park.congestion})` : '';
+  $('context-note').innerHTML =
+    (est.fallback
+      ? '주차정보 조회 불가 · 기본 주차대수 1,662대와 관람객 2만 명으로 추정합니다.'
+      : `현재 주차대수 <b>${money(est.now)}대</b>${utilization} · 관람객 2만 명 고정 기준`) +
+    `<br>예상 입·출차 지연 <b>${Math.round(est.total)}분 · ${est.level.label}</b>`;
 
   if (!routeData) {
     $('verdict').className = 'verdict';
