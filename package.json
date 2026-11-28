@@ -2,9 +2,11 @@
   "name": "olpark-galkka",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test": "node --test tests.mjs api.test.mjs routes.test.mjs history.test.mjs home-trip.test.mjs",
-    "build": "node build.mjs",
-    "start": "node server.mjs"
+    "dev": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test"
   }
 }
